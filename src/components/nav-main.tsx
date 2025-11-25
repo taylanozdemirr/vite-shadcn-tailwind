@@ -1,14 +1,12 @@
-import { IconCirclePlusFilled, IconMail, type Icon } from "@tabler/icons-react"
-
-import { Button } from "@/components/ui/button"
+import { type Icon } from "@tabler/icons-react"
 import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
+import clsx from "clsx"
 
 export function NavMain({
   items,
@@ -19,6 +17,7 @@ export function NavMain({
     icon?: Icon | any
   }[]
 }) {
+  const location = useLocation()
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
@@ -27,16 +26,24 @@ export function NavMain({
           </SidebarMenuItem>
         </SidebarMenu>
         <SidebarMenu>
-          {items.map((item) => (
-            <Link
-              key={item.title}
-              to={item.url}
-              className="flex items-center gap-2 p-2 hover:bg-accent rounded"
-            >
-              <item.icon className="size-4" />
-              {item.title}
-            </Link>
-          ))}
+          {items.map((item) => {
+            const isActive = location.pathname === item.url  // ← BURADA
+
+            return (
+              <Link
+                key={item.title}
+                to={item.url}
+                className={clsx(
+                  "flex items-center gap-2 px-3 py-2 rounded-md transition",
+                  "hover:bg-accent hover:text-accent-foreground",
+                  isActive && "bg-accent text-accent-foreground font-semibold" // ← ACTIVE CLASS
+                )}
+              >
+                <item.icon className="size-4" />
+                {item.title}
+              </Link>
+            )
+          })}
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
